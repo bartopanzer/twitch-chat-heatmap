@@ -6,6 +6,7 @@ Made for streamers, channel staff and viewers who want to find key moments, revi
 ✨ Features
 Chat heatmap under the seek bar: the busier the chat, the stronger the color.
 Hover to see the message count of each minute.
+Load the whole VOD or only a time range; ranges loaded later are added to your saved progress.
 Load, pause, resume and reset at any time.
 Progress saved locally, so you can continue later on the same VOD.
 Optional TXT export of the chat, with relative timestamps and VOD details.
@@ -18,7 +19,7 @@ Analysis: keep a local record of a VOD's chat.
 📋 How to use
 Open a Twitch VOD and start playback if needed.
 Keep export on no for the heatmap only, or select yes before loading to also save chat text.
-Click [load]. You can pause and resume whenever you want.
+Optionally set the time range to load (default: the whole VOD), then click [load]. You can pause and resume whenever you want.
 Click [export] to download the TXT file.
 📝 Chat export
 Export is off by default. Enable it before loading: messages counted without saving text cannot be recovered later. The file lists messages in time order:
