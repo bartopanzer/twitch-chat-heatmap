@@ -1,6 +1,6 @@
-# Twitch VOD ChatMap
+# ChatMap for Twitch VODs
 
-Userscript che disegna una **heatmap dell'attività della chat** sotto la barra di avanzamento dei VOD di Twitch, per trovare subito i momenti chiave. Conta i messaggi per minuto, salva i progressi in locale e, se vuoi, esporta la chat in un file TXT.
+**ChatMap for Twitch VODs** è uno userscript che disegna una **heatmap dell'attività della chat** sotto la barra di avanzamento dei VOD di Twitch, per trovare subito i momenti chiave. Conta i messaggi per minuto, salva i progressi in locale e, se vuoi, esporta la chat in un file TXT.
 
 Utile a streamer, staff e moderatori, e a chi vuole analizzare la chat di un VOD o ritrovare i propri messaggi.
 
@@ -19,7 +19,7 @@ Utile a streamer, staff e moderatori, e a chi vuole analizzare la chat di un VOD
 ## Installazione
 
 1. Installa un gestore di userscript, ad esempio [Tampermonkey](https://www.tampermonkey.net/) o Violentmonkey.
-2. Installa lo script da [Greasy Fork](https://greasyfork.org/it/scripts/603809-twitch-vod-chatmap) oppure apri il file `.user.js` di questo repository e conferma l'installazione.
+2. Installa lo script da [Greasy Fork](https://greasyfork.org/it/scripts/603809-twitch-vod-chatmap) oppure apri il file [`twitch-vod-chatmap.user.js`](https://raw.githubusercontent.com/bartopanzer/twitch-chat-heatmap/main/twitch-vod-chatmap.user.js) di questo repository e conferma l'installazione.
 3. Apri un VOD su `twitch.tv/videos/...`: il pannello compare nella parte bassa della chat.
 
 ## Come si usa
@@ -54,7 +54,7 @@ Per esportare il testo, imposta `export: yes` **prima** di una scansione nuova: 
 
 ## Segnalazioni
 
-Apri una issue su GitHub o scrivi su Greasy Fork. Nel pannello, sotto `info`, il pulsante `copy` copia un riepilogo tecnico (versione, intervalli, ultimo errore) da allegare alla segnalazione. Non contiene header di sessione.
+Apri una [issue su GitHub](https://github.com/bartopanzer/twitch-chat-heatmap/issues) o scrivi su Greasy Fork. Nel pannello, sotto `info`, il pulsante `copy` copia un riepilogo tecnico (versione, intervalli, ultimo errore) da allegare alla segnalazione. Non contiene header di sessione.
 
 ## Licenza
 
