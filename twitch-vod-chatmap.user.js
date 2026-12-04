@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Twitch VOD ChatMap
 // @namespace    https://github.com/bartopanzer/twitch-chat-heatmap
-// @version      0.21.0
+// @version      0.3.1
 // @description  Chat activity heatmap for Twitch VODs to find key moments, with time range selection, local progress saving and optional TXT chat export.
 // @author       bartopanzer
 // @homepageURL  https://github.com/bartopanzer/twitch-chat-heatmap
@@ -12,7 +12,7 @@
 // @license      MIT
 // ==/UserScript==
 /*
-Twitch VOD ChatMap 0.21.0
+Twitch VOD ChatMap 0.3.1
 
 Draws a chat activity heatmap under the seek bar of a Twitch VOD, saves
 progress locally and can export the chat as a TXT log. You can load the
