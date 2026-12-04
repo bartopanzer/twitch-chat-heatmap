@@ -78,6 +78,6 @@ If you find it useful, please rate the script on [Greasy Fork](https://greasyfor
 
 ## Credits and license
 
-Adaptation by bartopanzer, based on TwitchVODEnhancer (2026) and sooqua's TwitchVODEnhancer. Released under the MIT license; the original copyright notices are preserved.
+Released under the MIT license; the original copyright notices are preserved.
 
 Unofficial and not affiliated with Twitch.
