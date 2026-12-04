@@ -1,83 +1,70 @@
 # Twitch VOD ChatMap
 
-See the most active moments of a Twitch VOD at a glance. ChatMap draws a chat activity heatmap under the video seek bar and can export the chat as a plain-text log.
+Userscript che disegna una **heatmap dell'attività della chat** sotto la barra di avanzamento dei VOD di Twitch, per trovare subito i momenti chiave. Conta i messaggi per minuto, salva i progressi in locale e, se vuoi, esporta la chat in un file TXT.
 
-Made for streamers, channel staff and viewers who want to find key moments, review a VOD's chat or look back at their own messages.
+Utile a streamer, staff e moderatori, e a chi vuole analizzare la chat di un VOD o ritrovare i propri messaggi.
 
-[![Install from Greasy Fork](https://img.shields.io/badge/Install-Greasy%20Fork-670000)](https://greasyfork.org/it/scripts/603809-twitch-vod-chatmap)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#credits-and-license)
+## Funzioni
 
-## ✨ Features
+- Heatmap dei messaggi per minuto sotto la seek bar, con tooltip al passaggio del mouse.
+- Caricamento dell'intero VOD o solo di un **intervallo** (`HH:MM:SS`, `MM:SS` o secondi). Gli intervalli caricati in seguito si sommano a quelli già salvati.
+- **Pausa e ripresa**: i progressi restano salvati e il caricamento riparte da dove si era fermato.
+- **Salvataggi periodici** ogni qualche migliaio di messaggi, con una breve pausa per non sovraccaricare Twitch.
+- **Ripresa più stabile**: al resume ogni intervallo non finito riparte pochi secondi prima del punto di arresto, con una richiesta nuova al posto del vecchio puntatore. I duplicati vengono ignorati.
+- **Alternativa per tempo**: se Twitch rifiuta il puntatore di una pagina, l'intervallo continua secondo per secondo invece di bloccarsi.
+- **Esportazione TXT** della chat (opzionale, disattivata di default).
+- Pannello in stile terminale con interfaccia in inglese; la lingua del browser si può attivare dal pannello (italiano, spagnolo, francese, tedesco, portoghese).
+- Azzeramento completo dei dati locali di un VOD con `[reset]`.
 
-- Chat heatmap under the seek bar: the busier the chat, the stronger the color.
-- Hover to see the message count of each minute.
-- Load the whole VOD or only a time range; ranges loaded later are added to your saved progress.
-- Load, pause, resume and reset at any time.
-- Progress saved locally, so you can continue later on the same VOD.
-- Optional TXT export of the chat, with relative timestamps and VOD details.
-- Minimal terminal-style panel inside the chat, in English or in your browser language.
+## Installazione
 
-## 🎯 Use cases
+1. Installa un gestore di userscript, ad esempio [Tampermonkey](https://www.tampermonkey.net/) o Violentmonkey.
+2. Installa lo script da [Greasy Fork](https://greasyfork.org/it/scripts/603809-twitch-vod-chatmap) oppure apri il file `.user.js` di questo repository e conferma l'installazione.
+3. Apri un VOD su `twitch.tv/videos/...`: il pannello compare nella parte bassa della chat.
 
-- **Streamers:** find clip-worthy moments and see how chat reacted.
-- **Moderators and staff:** go back to a point of a VOD and read what happened in chat.
-- **Viewers:** find your own messages by searching the exported file.
-- **Analysis:** keep a local record of a VOD's chat.
+## Come si usa
 
-## 📦 Installation
-
-1. Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
-2. Install the script from [Greasy Fork](https://greasyfork.org/it/scripts/603809-twitch-vod-chatmap).
-3. Open any Twitch VOD (`twitch.tv/videos/...`).
-
-## 📋 How to use
-
-1. Open a Twitch VOD and start playback if needed.
-2. Keep `export` on `no` for the heatmap only, or select `yes` before loading to also save chat text.
-3. Optionally set the time range to load (default: the whole VOD), then click `[load]`. You can pause and resume whenever you want.
-4. Click `[export]` to download the TXT file.
-
-### Panel controls
-
-| Control | What it does |
+| Comando | Cosa fa |
 | --- | --- |
-| `range` | Start and end time to load. Empty end means the end of the VOD. Accepts `HH:MM:SS`, `MM:SS` or seconds. |
-| `export` | `yes` saves usernames and message text while loading. `no` (default) counts messages only. |
-| `[load]` / `[resume]` | Starts or continues loading the selected range. |
-| `[pause]` | Stops loading; progress is kept. |
-| `[export]` | Downloads the saved chat as a TXT file. |
-| `[reset]` | Deletes all local data of the current VOD. |
-| `language` | Appears when your browser language is supported: Italian, Spanish, French, German or Portuguese. |
-| `info` | Support links and a diagnostic summary you can copy for bug reports. |
+| `[load]` / `[resume]` | Avvia o riprende il caricamento |
+| `[pause]` | Mette in pausa e salva |
+| `[export]` | Scarica il file TXT della chat |
+| `[reset]` | Cancella i dati locali del VOD (chiede conferma; non disponibile durante il caricamento) |
+| `range` | Inizio e fine dell'intervallo. Fine vuota = fino alla fine del VOD |
+| `export: yes / no` | Salva anche il testo della chat durante il caricamento |
 
-Click the panel title to collapse or expand it.
+Per esportare il testo, imposta `export: yes` **prima** di una scansione nuova: i messaggi già contati non si possono ricostruire dai soli ID.
 
-## 📝 Chat export
+## Privacy
 
-Export is off by default. Enable it before loading: messages counted without saving text cannot be recovered later. The file lists messages in time order:
+- Le richieste vanno solo all'endpoint GraphQL di Twitch. Nessun server esterno, nessuna libreria remota.
+- Gli header di sessione restano in memoria e non vengono scritti nel database locale, negli export o nel pannello info.
+- Progressi e ID dei messaggi sono salvati in IndexedDB nel tuo browser. Se attivi l'esportazione, vengono salvati anche testi e nomi utente.
+- Disattivare l'esportazione ferma la raccolta di nuovo testo ma non cancella quello già salvato; per quello usa `[reset]`.
+- L'archivio del browser è legato al sito, non è un archivio cifrato.
+- Lo sfondo animato del pannello è disegnato dallo script stesso, senza immagini o file da rete; si disattiva se il browser chiede meno animazioni.
 
-```text
-[00:12:34] username: message
-```
+## Limiti
 
-Emotes appear as their text name. To find messages from a user or a word, open the file in a text editor and search.
+- Twitch può rifiutare le richieste: il recupero completo non è garantito.
+- Il 100% indica che gli intervalli sono stati percorsi secondo le risposte ricevute, non un controllo indipendente della chat o del testo esportato.
+- Con l'alternativa per tempo, un secondo con più messaggi di quelli che entrano in una pagina può risultare parziale. In quel caso la sezione `info` mostra una nota accanto ai messaggi.
+- L'esportazione può essere parziale se la scansione lo è.
+- Non è un prodotto ufficiale e non è affiliato a Twitch.
 
-## 🔒 Privacy
+## Segnalazioni
 
-- Requests go only to Twitch. No external servers, no analytics.
-- Session headers stay in memory and are never saved or exported.
-- Progress is stored in your browser; usernames and message text only when export is on. `[reset]` deletes the data of the current VOD.
+Apri una issue su GitHub o scrivi su Greasy Fork. Nel pannello, sotto `info`, il pulsante `copy` copia un riepilogo tecnico (versione, intervalli, ultimo errore) da allegare alla segnalazione. Non contiene header di sessione.
 
-## ⚠️ Limitations
+## Licenza
 
-Twitch may reject requests or return incomplete chat, and may change its internals at any time. 100% means all intervals were traversed according to Twitch's responses, not that every message was verified. Exports can be partial.
+MIT.
 
-## 🙏 Support
+## Changelog
 
-If you find it useful, please rate the script on [Greasy Fork](https://greasyfork.org/it/scripts/603809-twitch-vod-chatmap). Bugs and ideas are welcome in the [GitHub issues](https://github.com/bartopanzer/twitch-chat-heatmap/issues).
-
-## Credits and license
-
-Released under the MIT license; the original copyright notices are preserved.
-
-Unofficial and not affiliated with Twitch.
+### 0.21.0
+- Ripresa più stabile: ripartenza con richiesta nuova pochi secondi prima del punto di arresto.
+- Salvataggi periodici e breve pausa ogni qualche migliaio di messaggi.
+- Alternativa per tempo quando Twitch rifiuta il puntatore di pagina: niente più intervalli bloccati.
+- `[reset]` azzera subito contatori e heatmap e cancella i dati locali.
+- Nuovo aspetto del pannello: titolo, bordi sui tasti, sfondo animato leggero, colori nella sezione info.
