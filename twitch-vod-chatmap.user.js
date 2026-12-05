@@ -48,7 +48,7 @@ Unofficial, not affiliated with Twitch. Not a firewall.
 (function(){
 'use strict';
 if(window.__BP_VOD_CHATMAP)return;window.__BP_VOD_CHATMAP=true;
-const VER='0.21.0',API='https://gql.twitch.tv/gql',CLIENT='kimne78kx3ncx6brgo4mv6wki5h1ko';
+const VER='0.3.1',API='https://gql.twitch.tv/gql',CLIENT='kimne78kx3ncx6brgo4mv6wki5h1ko';
 const FEEDBACK_URL='https://greasyfork.org/it/scripts/603809-twitch-vod-chatmap';
 const GITHUB_URL='https://github.com/bartopanzer/twitch-chat-heatmap/issues';
 const KEEP=['client-id','client-integrity','authorization','x-device-id','client-session-id','client-version','accept-language'];
